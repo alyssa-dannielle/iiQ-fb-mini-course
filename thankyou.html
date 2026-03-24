@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to Clinical Intuition — inclusiviQ™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #373A36;
+    --coral: #FF5C39;
+    --coral-light: #FF8200;
+    --teal: #2CD5C4;
+    --mint: #A2E4B8;
+    --blue: #5E8AB4;
+    --red: #F9423A;
+    --white: #FFFFFF;
+    --off-white: #F7F5F2;
+    --light-gray: #EDEBE7;
+    --mid-gray: #9A9890;
+    --dark: #1E201D;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--light-gray);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-logo .brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 20px;
+    color: var(--charcoal);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo .brand span { color: var(--coral); }
+  .nav-logo .sub {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--mid-gray);
+    text-transform: uppercase;
+    text-align: center;
+    margin-top: 2px;
+  }
+
+  /* ─── CONFIRMATION SECTION ─── */
+  .confirmation {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 72px 24px 80px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .confirmation::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(44,213,196,0.1) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .confirm-inner {
+    max-width: 580px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Sunburst checkmark — inspired by Elation's motif */
+  .confirm-icon {
+    width: 80px; height: 80px;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+  .confirm-icon .ring {
+    width: 80px; height: 80px;
+    border: 2.5px solid var(--teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+    background: rgba(44,213,196,0.08);
+    animation: pulseRing 2.5s ease-in-out infinite;
+  }
+  @keyframes pulseRing {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(44,213,196,0.3); }
+    50% { box-shadow: 0 0 0 12px rgba(44,213,196,0); }
+  }
+  .confirm-icon svg { width: 28px; height: 28px; }
+
+  .confirmation h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(34px, 5vw, 52px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .confirmation h1 em { font-style: italic; color: var(--teal); }
+
+  .confirmation .sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 36px;
+  }
+
+  .email-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(44,213,196,0.12);
+    border: 1px solid rgba(44,213,196,0.25);
+    border-radius: 6px;
+    padding: 14px 22px;
+    font-size: 14px;
+    color: rgba(255,255,255,0.75);
+    max-width: 420px;
+    text-align: left;
+    margin: 0 auto;
+  }
+  .email-note .icon { font-size: 20px; flex-shrink: 0; }
+  .email-note strong { color: var(--teal); display: block; font-size: 13px; margin-bottom: 2px; }
+
+  /* ─── DIVIDER ─── */
+  .divider-section {
+    background: var(--charcoal);
+    padding: 0 24px 32px;
+    text-align: center;
+  }
+  .divider-text {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    color: rgba(255,255,255,0.3);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  .divider-text::before,
+  .divider-text::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 1px;
+    background: rgba(255,255,255,0.12);
+  }
+
+  /* ─── UPSELL ─── */
+  .upsell {
+    background: var(--off-white);
+    padding: 72px 24px;
+  }
+  .upsell-inner {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  .upsell-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,92,57,0.1);
+    border: 1px solid rgba(255,92,57,0.2);
+    color: var(--coral);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .upsell-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--coral);
+    border-radius: 50%;
+  }
+  .upsell h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 46px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+  }
+  .upsell h2 em { font-style: italic; color: var(--coral); }
+  .upsell .lead {
+    font-size: 18px;
+    color: #545750;
+    font-weight: 300;
+    line-height: 1.65;
+    max-width: 600px;
+    margin-bottom: 40px;
+  }
+  .progress-bar-wrap {
+    background: var(--light-gray);
+    border-radius: 100px;
+    height: 8px;
+    width: 100%;
+    max-width: 400px;
+    margin-bottom: 6px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 6.67%;
+    background: linear-gradient(90deg, var(--coral), var(--coral-light));
+    border-radius: 100px;
+    transition: width 1s ease;
+  }
+  .progress-label {
+    font-size: 12px;
+    color: var(--mid-gray);
+    margin-bottom: 40px;
+  }
+  .progress-label strong { color: var(--coral); }
+
+  /* MODULE GRID OVERVIEW */
+  .chip-overview {
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 40px;
+  }
+  .chip-overview h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+  .chip-overview .sub {
+    font-size: 14px;
+    color: var(--mid-gray);
+    margin-bottom: 28px;
+  }
+  .module-track {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+  }
+  .track-module {
+    background: var(--off-white);
+    border: 1px solid var(--light-gray);
+    border-radius: 6px;
+    padding: 12px 10px;
+    text-align: center;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+  .track-module:hover { border-color: var(--coral); }
+  .track-module.active-module {
+    background: var(--charcoal);
+    border-color: var(--teal);
+  }
+  .track-module .mod-num {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--mid-gray);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .track-module.active-module .mod-num { color: var(--teal); }
+  .track-module .mod-title {
+    font-size: 10px;
+    color: var(--charcoal);
+    line-height: 1.35;
+  }
+  .track-module.active-module .mod-title { color: rgba(255,255,255,0.8); }
+  .track-module .you-are-here {
+    position: absolute;
+    top: -10px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--teal);
+    color: white;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  /* INCLUDES LIST */
+  .includes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 28px 0 36px;
+  }
+  .include-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 16px 18px;
+    background: var(--white);
+    border: 1px solid var(--light-gray);
+    border-radius: 6px;
+  }
+  .include-check {
+    width: 20px; height: 20px;
+    background: var(--teal);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .include-check svg { width: 10px; height: 10px; fill: none; stroke: white; stroke-width: 2.5; }
+  .include-item p { font-size: 14px; line-height: 1.45; color: var(--charcoal); }
+
+  /* UPSELL PRICING */
+  .upsell-pricing-card {
+    background: var(--charcoal);
+    border-radius: 12px;
+    padding: 40px;
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .upsell-pricing-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(255,92,57,0.12) 0%, transparent 70%);
+  }
+  .upsell-pricing-card::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(44,213,196,0.08) 0%, transparent 70%);
+  }
+  .upsell-pricing-card .inner { position: relative; z-index: 1; }
+  .student-discount-banner {
+    display: inline-block;
+    background: rgba(44,213,196,0.15);
+    border: 1px solid rgba(44,213,196,0.3);
+    color: var(--teal);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .upsell-pricing-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    margin-bottom: 8px;
+  }
+  .upsell-pricing-card .description {
+    font-size: 15px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+    margin-bottom: 28px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+    font-weight: 300;
+  }
+  .pricing-display {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+  .price-was {
+    font-size: 20px;
+    color: rgba(255,255,255,0.3);
+    text-decoration: line-through;
+    padding-bottom: 6px;
+  }
+  .price-now {
+    font-family: 'DM Serif Display', serif;
+    font-size: 64px;
+    color: var(--white);
+    line-height: 1;
+  }
+  .price-savings {
+    font-size: 13px;
+    color: var(--teal);
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .btn-upsell {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--coral);
+    color: var(--white);
+    padding: 18px 40px;
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(255,92,57,0.35);
+    width: 100%;
+    justify-content: center;
+    max-width: 380px;
+  }
+  .btn-upsell:hover {
+    background: #e84d2e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255,92,57,0.45);
+  }
+  .upsell-guarantee {
+    margin-top: 16px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    font-style: italic;
+  }
+  .skip-link {
+    display: block;
+    text-align: center;
+    margin-top: 28px;
+    font-size: 13px;
+    color: var(--mid-gray);
+  }
+  .skip-link a {
+    color: var(--mid-gray);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .skip-link a:hover { color: var(--charcoal); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  footer strong { color: rgba(255,255,255,0.7); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .confirm-inner > * {
+    animation: fadeUp 0.6s ease both;
+  }
+  .confirm-inner > *:nth-child(1) { animation-delay: 0.05s; }
+  .confirm-inner > *:nth-child(2) { animation-delay: 0.15s; }
+  .confirm-inner > *:nth-child(3) { animation-delay: 0.25s; }
+  .confirm-inner > *:nth-child(4) { animation-delay: 0.35s; }
+
+  @keyframes checkPop {
+    0% { transform: scale(0.5); opacity: 0; }
+    70% { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  .confirm-icon { animation: checkPop 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) both 0.2s; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 700px) {
+    .module-track { grid-template-columns: repeat(3, 1fr); }
+    .includes-grid { grid-template-columns: 1fr; }
+    .price-now { font-size: 52px; }
+    .chip-overview { padding: 28px 20px; }
+    .upsell-pricing-card { padding: 28px 20px; }
+  }
+  @media (max-width: 420px) {
+    .module-track { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" style="text-align:center;">
+    <div class="brand">inclusi<span>vi</span>Q<span style="font-size:10px; vertical-align:super; color:var(--mid-gray);">™</span></div>
+    <div class="sub">A certification by Elation Physical Therapy</div>
+  </div>
+</nav>
+
+<!-- CONFIRMATION -->
+<section class="confirmation">
+  <div class="confirm-inner">
+    <div class="confirm-icon">
+      <div class="ring">
+        <svg viewBox="0 0 28 22" fill="none" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="2,11 10,19 26,3"/>
+        </svg>
+      </div>
+    </div>
+    <h1>You're in. Welcome to<br><em>Clinical Intuition.</em></h1>
+    <p class="sub">Your enrollment is confirmed. You're now officially 1 of 15 modules into your CHIP™ certification journey.</p>
+    <div class="email-note">
+      <span class="icon">📬</span>
+      <div>
+        <strong>Check your email</strong>
+        Your access link is on its way — you'll be inside the module within minutes. Check your inbox (and spam, just in case).
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div class="divider-section">
+  <div style="padding-top: 32px;">
+    <div class="divider-text">Before you go — here's something worth knowing</div>
+  </div>
+</div>
+
+<!-- UPSELL -->
+<section class="upsell">
+  <div class="upsell-inner">
+
+    <div class="upsell-badge">One-Time Student Offer</div>
+    <h2>You've taken the first step<br>toward your <em>CHIP™</em> designation.</h2>
+    <p class="lead">You just enrolled in Module 6 of 15. That means you're already 1/15 of the way to becoming a Certified Healthcare Inclusion Professional — the only credential that signals inclusive excellence from foundations to systems-level competency.</p>
+
+    <!-- PROGRESS -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressFill"></div>
+    </div>
+    <p class="progress-label">Module 6 of 15 complete — <strong>You're on your way.</strong></p>
+
+    <!-- MODULE TRACK -->
+    <div class="chip-overview">
+      <h3>The Full CHIP™ Program</h3>
+      <p class="sub">15 modules · 30 hours · One complete transformation.</p>
+      <div class="module-track">
+        <div class="track-module"><span class="mod-num">MOD 1</span><span class="mod-title">Foundations of Inclusive Care</span></div>
+        <div class="track-module"><span class="mod-num">MOD 2</span><span class="mod-title">Unconscious Bias in Clinical Decisions</span></div>
+        <div class="track-module"><span class="mod-num">MOD 3</span><span class="mod-title">LGBTQ+ Health Disparities</span></div>
+        <div class="track-module"><span class="mod-num">MOD 4</span><span class="mod-title">Inclusive Communication</span></div>
+        <div class="track-module"><span class="mod-num">MOD 5</span><span class="mod-title">Affirming Clinical Environments</span></div>
+        <div class="track-module active-module">
+          <div class="you-are-here">You Are Here</div>
+          <span class="mod-num">MOD 6</span><span class="mod-title">Clinical Intuition</span>
+        </div>
+        <div class="track-module"><span class="mod-num">MOD 7</span><span class="mod-title">Cultural Humility</span></div>
+        <div class="track-module"><span class="mod-num">MOD 8</span><span class="mod-title">Health Equity Frameworks</span></div>
+        <div class="track-module"><span class="mod-num">MOD 9</span><span class="mod-title">Intersectionality in Practice</span></div>
+        <div class="track-module"><span class="mod-num">MOD 10</span><span class="mod-title">Disability-Affirming Care</span></div>
+        <div class="track-module"><span class="mod-num">MOD 11</span><span class="mod-title">Race & Structural Health</span></div>
+        <div class="track-module"><span class="mod-num">MOD 12</span><span class="mod-title">Inclusive Team Leadership</span></div>
+        <div class="track-module"><span class="mod-num">MOD 13</span><span class="mod-title">SOGI Documentation & Compliance</span></div>
+        <div class="track-module"><span class="mod-num">MOD 14</span><span class="mod-title">Inclusive Policy Design</span></div>
+        <div class="track-module"><span class="mod-num">MOD 15</span><span class="mod-title">Measuring & Reporting Impact</span></div>
+      </div>
+    </div>
+
+    <!-- INCLUDES -->
+    <h3 style="font-family: 'DM Serif Display', serif; font-size: 22px; margin-bottom: 6px;">The CHIP™ Designation Includes:</h3>
+    <p style="font-size: 14px; color: var(--mid-gray); margin-bottom: 4px;">Everything you need to credential, display, and maintain your certification.</p>
+    <div class="includes-grid">
+      <div class="include-item">
+        <div class="include-check"><svg viewBox="0 0 10 8"><polyline points="1,4 3.5,6.5 9,1"/></svg></div>
+        <p>Official digital badge (LinkedIn-ready)</p>
+      </div>
+      <div class="include-item">
+        <div class="include-check"><svg viewBox="0 0 10 8"><polyline points="1,4 3.5,6.5 9,1"/></svg></div>
+        <p>Completion certificate with full hour breakdown</p>
+      </div>
+      <div class="include-item">
+        <div class="include-check"><svg viewBox="0 0 10 8"><polyline points="1,4 3.5,6.5 9,1"/></svg></div>
+        <p>Biennial re-certification pathway</p>
+      </div>
+      <div class="include-item">
+        <div class="include-check"><svg viewBox="0 0 10 8"><polyline points="1,4 3.5,6.5 9,1"/></svg></div>
+        <p>Documentation package for CE board submission</p>
+      </div>
+    </div>
+
+    <!-- PRICING CARD -->
+    <div class="upsell-pricing-card">
+      <div class="inner">
+        <div class="student-discount-banner">As a Clinical Intuition Student</div>
+        <h3>Complete Your CHIP™ Certification</h3>
+        <p class="description">15 modules. 30 hours. The complete competency framework that a single DEI training could never build.</p>
+        <div class="pricing-display">
+          <span class="price-was">$1,800</span>
+          <span class="price-now">$997</span>
+        </div>
+        <p class="price-savings">You save $803 — available to Clinical Intuition students only</p>
+        <button class="btn-upsell" onclick="handleUpsell()">
+          Yes — Complete My CHIP™ Certification →
+        </button>
+        <p class="upsell-guarantee">Secure checkout via Stripe · Immediate access to all 15 modules</p>
+      </div>
+    </div>
+
+    <div class="skip-link">
+      No thanks — <a href="#">I'll start with Clinical Intuition for now.</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>inclusiviQ™</strong> · A certification program by Elation Physical Therapy</p>
+  <p style="margin-top: 6px;">
+    <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
+    <a href="#">Terms of Service</a> &nbsp;·&nbsp;
+    <a href="#">Contact</a>
+  </p>
+  <p style="margin-top: 10px; font-size: 11px;">© 2024 Elation Physical Therapy. All rights reserved. CHIP™ and inclusiviQ™ are trademarks of Elation Physical Therapy.</p>
+</footer>
+
+<script>
+  // Animate progress bar on load
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('progressFill').style.width = '6.67%';
+    }, 400);
+  });
+
+  function handleUpsell() {
+    // In production: redirect to full CHIP™ checkout page or open Stripe checkout
+    // with the $997 product. The student's email should be pre-filled from session/param.
+    //
+    // Example:
+    // window.location.href = '/checkout-chip?email=' + encodeURIComponent(studentEmail);
+    alert('Redirecting to full CHIP™ checkout — connect your Stripe $997 product here.');
+  }
+</script>
+</body>
+</html>

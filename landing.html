@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clinical Intuition — inclusiviQ™</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --charcoal: #373A36;
+    --coral: #FF5C39;
+    --coral-light: #FF8200;
+    --teal: #2CD5C4;
+    --mint: #A2E4B8;
+    --blue: #5E8AB4;
+    --red: #F9423A;
+    --pink: #F8B5C4;
+    --white: #FFFFFF;
+    --off-white: #F7F5F2;
+    --light-gray: #EDEBE7;
+    --mid-gray: #9A9890;
+    --dark: #1E201D;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ─── UTILITY ─── */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .container--wide { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* ─── ANNOUNCEMENT BAR ─── */
+  .announcement {
+    background: var(--charcoal);
+    color: var(--white);
+    text-align: center;
+    padding: 10px 24px;
+    font-size: 13px;
+    letter-spacing: 0.04em;
+  }
+  .announcement strong { color: var(--teal); }
+
+  /* ─── NAV ─── */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--light-gray);
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(55,58,54,0.06);
+  }
+  .nav-logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .nav-logo .brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--charcoal);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo .brand span { color: var(--coral); }
+  .nav-logo .sub {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: var(--mid-gray);
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+  .nav-cta {
+    background: var(--coral);
+    color: var(--white);
+    border: none;
+    padding: 10px 22px;
+    border-radius: 4px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    letter-spacing: 0.03em;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .nav-cta:hover { background: var(--red); transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 80px 24px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -120px; right: -120px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(44,213,196,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -60px;
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(255,92,57,0.10) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    max-width: 760px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(44,213,196,0.15);
+    border: 1px solid rgba(44,213,196,0.3);
+    color: var(--teal);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(42px, 6vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--coral);
+  }
+  .hero-subtitle {
+    font-size: clamp(16px, 2.2vw, 20px);
+    font-weight: 300;
+    color: rgba(255,255,255,0.72);
+    line-height: 1.55;
+    max-width: 580px;
+    margin-bottom: 40px;
+  }
+  .hero-cta-group {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--coral);
+    color: var(--white);
+    padding: 16px 32px;
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(255,92,57,0.35);
+  }
+  .btn-primary:hover {
+    background: #e84d2e;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(255,92,57,0.45);
+  }
+  .btn-primary .arrow { font-size: 18px; }
+  .hero-trust {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    font-style: italic;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    flex-wrap: wrap;
+  }
+  .hero-stat .num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 28px;
+    color: var(--teal);
+    display: block;
+  }
+  .hero-stat .label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 2px;
+  }
+
+  /* ─── SECTION STYLES ─── */
+  section { padding: 80px 0; }
+
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 14px;
+  }
+
+  .section-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  .section-body {
+    font-size: 17px;
+    line-height: 1.72;
+    color: #545750;
+    font-weight: 300;
+  }
+
+  /* ─── PROBLEM SECTION ─── */
+  .problem {
+    background: var(--white);
+    border-top: 4px solid var(--coral);
+  }
+  .problem-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: start;
+  }
+  .problem-scenarios {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .scenario-card {
+    background: var(--off-white);
+    border-left: 3px solid var(--coral);
+    padding: 16px 20px;
+    border-radius: 0 6px 6px 0;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--charcoal);
+    font-style: italic;
+  }
+  .problem-callout {
+    background: var(--charcoal);
+    color: var(--white);
+    padding: 32px;
+    border-radius: 8px;
+    margin-top: 32px;
+  }
+  .problem-callout p {
+    font-size: 17px;
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .problem-callout strong { color: var(--teal); font-weight: 600; }
+
+  /* ─── SOLUTION SECTION ─── */
+  .solution {
+    background: var(--off-white);
+  }
+  .solution-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+  }
+  .solution-visual {
+    background: linear-gradient(135deg, #FF5C39 0%, #FF8200 40%, #2CD5C4 100%);
+    border-radius: 12px;
+    aspect-ratio: 4/3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .solution-visual::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(30,32,29,0.2);
+  }
+  .solution-visual-text {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: white;
+    padding: 32px;
+  }
+  .solution-visual-text .big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px;
+    line-height: 1;
+    display: block;
+  }
+  .solution-visual-text .small {
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-top: 8px;
+    display: block;
+  }
+  .solution-note {
+    display: inline-block;
+    margin-top: 24px;
+    background: rgba(44,213,196,0.12);
+    border: 1px solid rgba(44,213,196,0.25);
+    color: #1a7a72;
+    padding: 10px 16px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  /* ─── CURRICULUM ─── */
+  .curriculum {
+    background: var(--charcoal);
+    color: var(--white);
+  }
+  .curriculum .section-title { color: var(--white); }
+  .curriculum .section-body { color: rgba(255,255,255,0.6); }
+  .modules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 40px;
+  }
+  .module-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 6px;
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    align-items: start;
+    gap: 20px;
+    transition: background 0.2s;
+  }
+  .module-item:hover { background: rgba(255,255,255,0.08); }
+  .module-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: rgba(255,255,255,0.18);
+    line-height: 1;
+  }
+  .module-content h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+  .module-content p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.55;
+    font-weight: 300;
+  }
+  .module-tag {
+    font-size: 11px;
+    color: var(--teal);
+    background: rgba(44,213,196,0.12);
+    border: 1px solid rgba(44,213,196,0.2);
+    padding: 4px 10px;
+    border-radius: 100px;
+    white-space: nowrap;
+    font-weight: 500;
+  }
+  .module-tag.pink {
+    color: #f4b8c4;
+    background: rgba(248,181,196,0.1);
+    border-color: rgba(248,181,196,0.2);
+  }
+  .curriculum-enroll {
+    margin-top: 48px;
+    text-align: center;
+  }
+
+  /* ─── DELIVERABLES ─── */
+  .deliverables {
+    background: var(--white);
+  }
+  .deliverables-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .deliverable-card {
+    background: var(--off-white);
+    border: 1px solid var(--light-gray);
+    border-radius: 8px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .deliverable-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(55,58,54,0.1);
+  }
+  .deliverable-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+  .deliverable-card:nth-child(1)::before { background: var(--coral); }
+  .deliverable-card:nth-child(2)::before { background: var(--teal); }
+  .deliverable-card:nth-child(3)::before { background: var(--blue); }
+  .deliverable-card:nth-child(4)::before { background: var(--coral-light); }
+  .deliverable-card:nth-child(5)::before { background: var(--mint); }
+  .deliverable-card:nth-child(6)::before { background: var(--red); }
+  .deliverable-icon {
+    font-size: 28px;
+    margin-bottom: 14px;
+    display: block;
+  }
+  .deliverable-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--charcoal);
+  }
+  .deliverable-card p {
+    font-size: 13px;
+    color: var(--mid-gray);
+    line-height: 1.55;
+  }
+
+  /* ─── CREDENTIAL CONTEXT ─── */
+  .credential {
+    background: var(--off-white);
+    border-top: 1px solid var(--light-gray);
+    border-bottom: 1px solid var(--light-gray);
+  }
+  .credential-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .chip-badge {
+    background: linear-gradient(135deg, var(--charcoal) 0%, #2a2d28 100%);
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    color: var(--white);
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative;
+    overflow: hidden;
+  }
+  .chip-badge::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: radial-gradient(circle, rgba(44,213,196,0.15) 0%, transparent 70%);
+  }
+  .chip-badge .badge-circle {
+    width: 100px; height: 100px;
+    border: 3px solid var(--teal);
+    border-radius: 50%;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  .chip-badge .badge-circle::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(44,213,196,0.3);
+    border-radius: 50%;
+  }
+  .chip-badge .badge-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 26px;
+    color: var(--teal);
+  }
+  .chip-badge h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    margin-bottom: 8px;
+  }
+  .chip-badge p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.6;
+  }
+  .chip-modules {
+    margin-top: 20px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .pricing-stack {
+    margin-top: 28px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .price-old {
+    font-size: 14px;
+    color: rgba(255,255,255,0.3);
+    text-decoration: line-through;
+    margin-bottom: 4px;
+  }
+  .price-new {
+    font-family: 'DM Serif Display', serif;
+    font-size: 38px;
+    color: var(--white);
+  }
+  .price-note {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+  }
+  .credential-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--teal);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    margin-top: 20px;
+    border-bottom: 1px solid rgba(44,213,196,0.3);
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .credential-link:hover { border-color: var(--teal); }
+
+  /* ─── WHO IT'S FOR ─── */
+  .who {
+    background: var(--white);
+  }
+  .who-list {
+    margin-top: 36px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .who-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 20px;
+    background: var(--off-white);
+    border-radius: 6px;
+    border: 1px solid var(--light-gray);
+    transition: border-color 0.2s;
+  }
+  .who-item:hover { border-color: var(--coral); }
+  .who-check {
+    width: 22px; height: 22px;
+    background: var(--coral);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .who-check svg { width: 12px; height: 12px; fill: none; stroke: white; stroke-width: 2.5; }
+  .who-item p { font-size: 15px; line-height: 1.5; color: var(--charcoal); }
+
+  /* ─── FINAL ENROLL ─── */
+  .enroll-final {
+    background: var(--charcoal);
+    color: var(--white);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .enroll-final::before {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(255,92,57,0.08) 0%, transparent 70%);
+  }
+  .enroll-final .container { position: relative; z-index: 1; }
+  .enroll-final .section-title { color: var(--white); margin-bottom: 16px; }
+  .price-hero {
+    font-family: 'DM Serif Display', serif;
+    font-size: 72px;
+    color: var(--white);
+    line-height: 1;
+    margin: 28px 0 8px;
+  }
+  .price-details {
+    font-size: 15px;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 36px;
+  }
+  .guarantee-text {
+    margin-top: 20px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    font-style: italic;
+  }
+  .enroll-features {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 36px;
+    flex-wrap: wrap;
+  }
+  .enroll-feature {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.55);
+  }
+  .enroll-feature::before {
+    content: '✓';
+    color: var(--teal);
+    font-weight: 700;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.4);
+    text-align: center;
+    padding: 32px 24px;
+    font-size: 13px;
+    line-height: 1.8;
+  }
+  footer a { color: rgba(255,255,255,0.5); text-decoration: none; }
+  footer strong { color: rgba(255,255,255,0.7); }
+
+  /* ─── STRIPE MODAL ─── */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(30,32,29,0.75);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s;
+  }
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+  }
+  .modal {
+    background: var(--white);
+    border-radius: 12px;
+    width: 100%;
+    max-width: 480px;
+    overflow: hidden;
+    transform: translateY(16px);
+    transition: transform 0.25s;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.25);
+  }
+  .modal-overlay.active .modal { transform: translateY(0); }
+  .modal-header {
+    background: var(--charcoal);
+    padding: 24px 28px;
+    color: var(--white);
+  }
+  .modal-header .step-indicator {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .step-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .step-dot.active { background: var(--coral); color: white; }
+  .step-dot.inactive { background: rgba(255,255,255,0.12); color: rgba(255,255,255,0.4); }
+  .step-line { flex: 1; height: 1px; background: rgba(255,255,255,0.12); }
+  .modal-header h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    margin-bottom: 4px;
+  }
+  .modal-header p { font-size: 13px; color: rgba(255,255,255,0.55); }
+  .modal-body { padding: 28px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 6px;
+  }
+  .form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--light-gray);
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    color: var(--charcoal);
+    background: var(--white);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-group input:focus { border-color: var(--coral); }
+  .form-group input::placeholder { color: #ccc; }
+  .modal-submit {
+    width: 100%;
+    padding: 14px;
+    background: var(--coral);
+    color: var(--white);
+    border: none;
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 8px;
+  }
+  .modal-submit:hover { background: var(--red); }
+  .modal-footer-note {
+    text-align: center;
+    font-size: 12px;
+    color: var(--mid-gray);
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+  .modal-footer-note svg { width: 14px; height: 14px; }
+  .modal-close {
+    position: absolute;
+    top: 16px; right: 20px;
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.2s;
+  }
+  .modal-close:hover { color: white; }
+  .modal-header { position: relative; }
+
+  /* Step 2 — Payment */
+  .payment-step { display: none; }
+  .payment-step.active { display: block; }
+  .email-step { display: block; }
+  .email-step.hidden { display: none; }
+
+  .order-summary {
+    background: var(--off-white);
+    border: 1px solid var(--light-gray);
+    border-radius: 6px;
+    padding: 16px 18px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .order-summary .item-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--charcoal);
+  }
+  .order-summary .item-sub {
+    font-size: 12px;
+    color: var(--mid-gray);
+    margin-top: 2px;
+  }
+  .order-summary .item-price {
+    font-family: 'DM Serif Display', serif;
+    font-size: 24px;
+    color: var(--charcoal);
+  }
+  .stripe-card-element {
+    border: 1.5px solid var(--light-gray);
+    border-radius: 5px;
+    padding: 12px 14px;
+    margin-top: 6px;
+    background: var(--white);
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+  .stripe-placeholder {
+    font-size: 14px;
+    color: #ccc;
+  }
+  .test-mode-banner {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-size: 12px;
+    color: #856404;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 720px) {
+    .problem-grid,
+    .solution-inner,
+    .credential-inner {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+    .deliverables-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .module-item {
+      grid-template-columns: 36px 1fr;
+    }
+    .module-tag { display: none; }
+    .hero-stats { gap: 24px; }
+    .price-hero { font-size: 52px; }
+    .enroll-features { gap: 16px; }
+  }
+  @media (max-width: 480px) {
+    .deliverables-grid { grid-template-columns: 1fr; }
+    .hero { padding: 56px 24px 48px; }
+    section { padding: 60px 0; }
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-inner > * {
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-inner > *:nth-child(1) { animation-delay: 0.05s; }
+  .hero-inner > *:nth-child(2) { animation-delay: 0.12s; }
+  .hero-inner > *:nth-child(3) { animation-delay: 0.20s; }
+  .hero-inner > *:nth-child(4) { animation-delay: 0.28s; }
+  .hero-inner > *:nth-child(5) { animation-delay: 0.36s; }
+
+  /* Divider ray element — inspired by Elation's sunburst motif */
+  .ray-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 16px 0;
+  }
+  .ray-divider span {
+    display: block;
+    height: 20px;
+    width: 2px;
+    background: var(--coral);
+    border-radius: 1px;
+    opacity: 0.5;
+  }
+  .ray-divider span:nth-child(odd) { height: 12px; opacity: 0.3; }
+  .ray-divider span:nth-child(3) { height: 28px; opacity: 0.8; }
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement">
+  Module 6 of 15 — <strong>Your $67 applies toward the full CHIP™ certification.</strong> &nbsp;|&nbsp; Immediate access upon enrollment.
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <span class="brand">inclusi<span>vi</span>Q<span style="font-size:11px; vertical-align:super; color:var(--mid-gray);">™</span></span>
+    <span class="sub">A certification by Elation Physical Therapy</span>
+  </div>
+  <a href="#enroll" class="nav-cta" onclick="openModal()">Enroll Now — $67</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">Module 6 — CHIP™ Certification Series</div>
+    <h1>Clinical<br><em>Intuition</em></h1>
+    <p class="hero-subtitle">What Your Medical Degree Didn't Teach You About Trauma — A 2-hour certification module for healthcare professionals who want to deliver better care.</p>
+    <div class="hero-cta-group">
+      <a href="#enroll" class="btn-primary" onclick="openModal(); return false;">
+        Enroll Now — $67 <span class="arrow">→</span>
+      </a>
+      <span class="hero-trust">Immediate access. No subscriptions.</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <span class="num">2 hrs</span>
+        <span class="label">Module Length</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">6</span>
+        <span class="label">Parts + Knowledge Check</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">4</span>
+        <span class="label">Clinical Reference Guides</span>
+      </div>
+      <div class="hero-stat">
+        <span class="num">CHIP™</span>
+        <span class="label">Credential Credit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="container">
+    <div class="problem-grid">
+      <div>
+        <p class="section-eyebrow">The Problem</p>
+        <h2 class="section-title">You were trained to treat the body. But patients bring <em>everything else</em> with them.</h2>
+        <p class="section-body">You know how to read vitals, manage acuity, and move fast. But there's a category of clinical encounter your training never covered.</p>
+        <div class="problem-callout" style="margin-top:28px;">
+          <p>Healthcare professionals aren't failing these patients because they don't care. They're failing them because <strong>nobody ever taught them what's actually happening in the room.</strong></p>
+        </div>
+      </div>
+      <div>
+        <div class="problem-scenarios">
+          <div class="scenario-card">The patient who shuts down during intake.</div>
+          <div class="scenario-card">The colleague whose behavior keeps getting flagged as "difficult."</div>
+          <div class="scenario-card">The disclosure that catches you off guard — and you're not sure how to hold it.</div>
+          <div class="scenario-card">The interaction that ends and you walk away thinking: <em>I made that worse.</em></div>
+        </div>
+        <div style="margin-top: 24px; padding: 20px; background: rgba(249,66,58,0.06); border: 1px solid rgba(249,66,58,0.15); border-radius: 6px;">
+          <p style="font-size: 14px; line-height: 1.65; color: var(--charcoal);">Trauma doesn't always look like distress. In LGBTQ+ patients especially, it looks like <strong>silence. Avoidance. Over-explaining. Refusal to return.</strong> When we label those responses as noncompliance — we repeat the harm that brought them there.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENROLL BUTTON AFTER PROBLEM -->
+<div style="background: var(--white); padding: 24px 24px; text-align: center; border-bottom: 1px solid var(--light-gray);">
+  <a href="#enroll" class="btn-primary" onclick="openModal(); return false;" style="font-size:14px; padding: 13px 28px;">
+    I'm ready — Enroll Now for $67 →
+  </a>
+</div>
+
+<!-- SOLUTION -->
+<section class="solution">
+  <div class="container">
+    <div class="solution-inner">
+      <div class="solution-visual">
+        <div class="solution-visual-text">
+          <span class="big">SAMHSA</span>
+          <span class="small">6 Principles of Trauma-Informed Care</span>
+          <span class="small" style="margin-top:16px; font-size:11px; opacity:0.6;">Applied specifically to LGBTQ+ patients</span>
+        </div>
+      </div>
+      <div>
+        <p class="section-eyebrow">The Solution</p>
+        <h2 class="section-title">Clinical Intuition closes the gap.</h2>
+        <p class="section-body">This module is built on SAMHSA's six principles of trauma-informed care and applies them specifically to LGBTQ+ patients and colleagues — with real clinical scenarios, downloadable tools, and a framework you can use starting today.</p>
+        <div class="solution-note">
+          This is not a DEI compliance module. It is a <strong>clinical skill-builder.</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="curriculum">
+  <div class="container">
+    <p class="section-eyebrow" style="color: var(--teal);">What's Inside</p>
+    <h2 class="section-title">Six parts. Two hours. A complete framework.</h2>
+    <p class="section-body">Each 20-minute part builds on the last — from foundational concepts to real-world clinical application.</p>
+
+    <div class="modules-list">
+      <div class="module-item">
+        <div class="module-num">01</div>
+        <div class="module-content">
+          <h3>What Is Trauma-Informed Care: LGBTQ+ Realities</h3>
+          <p>Why LGBTQ+ patients arrive already carrying the weight of historical and systemic harm — and how that shapes every interaction. Covers minority stress, syndemic theory, and the SAMHSA framework.</p>
+        </div>
+        <div class="module-tag">20 min</div>
+      </div>
+      <div class="module-item">
+        <div class="module-num">02</div>
+        <div class="module-content">
+          <h3>Recognizing Trauma Responses in LGBTQ+ Patients and Staff</h3>
+          <p>Silence. Withdrawal. Emotional reactivity. Learn to read what's actually happening — and stop labeling protective behaviors as resistance. Includes the LGBTQ+ Trauma Response Cheat Sheet.</p>
+        </div>
+        <div class="module-tag">20 min</div>
+      </div>
+      <div class="module-item">
+        <div class="module-num">03</div>
+        <div class="module-content">
+          <h3>Creating Safety and Trust in LGBTQ+ Clinical Encounters</h3>
+          <p>Safety is built before you speak. Learn affirming consent practices, trauma-informed language, and how your physical space signals inclusion or harm. Includes real ED intake scenario.</p>
+        </div>
+        <div class="module-tag">20 min</div>
+      </div>
+      <div class="module-item">
+        <div class="module-num">04</div>
+        <div class="module-content">
+          <h3>Trauma-Informed Workflows and Policies</h3>
+          <p>Your EHR fields, dress codes, and intake forms may be doing damage. Learn to spot policy red flags and make the case for change. Includes a Policy Audit Guide.</p>
+        </div>
+        <div class="module-tag">20 min</div>
+      </div>
+      <div class="module-item">
+        <div class="module-num">05</div>
+        <div class="module-content">
+          <h3>Responding to Disclosure, Distress, and Crisis with Care</h3>
+          <p>The "Pause, Reflect, Respond" model — a practical tool for staying grounded when someone discloses violence, trauma, or identity-based harm. Includes Crisis Response Quick Guide.</p>
+        </div>
+        <div class="module-tag">20 min</div>
+      </div>
+      <div class="module-item">
+        <div class="module-num">06</div>
+        <div class="module-content">
+          <h3>Final Knowledge Check</h3>
+          <p>Consolidate everything. Earn your module completion badge and XP credit toward the full CHIP™ certification.</p>
+        </div>
+        <div class="module-tag pink">Badge + XP</div>
+      </div>
+    </div>
+
+    <div class="curriculum-enroll">
+      <a href="#enroll" class="btn-primary" onclick="openModal(); return false;" style="font-size:15px; padding: 15px 36px;">
+        Enroll Now — $67 →
+      </a>
+      <p style="margin-top: 12px; font-size: 13px; color: rgba(255,255,255,0.35);">Immediate access. All 6 parts + all downloads included.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERABLES -->
+<section class="deliverables">
+  <div class="container">
+    <p class="section-eyebrow">What You Walk Away With</p>
+    <h2 class="section-title">Tools you'll actually use on Monday.</h2>
+    <div class="deliverables-grid">
+      <div class="deliverable-card">
+        <span class="deliverable-icon">🧠</span>
+        <h3>Recognize & Respond</h3>
+        <p>The ability to recognize trauma responses — and respond instead of react.</p>
+      </div>
+      <div class="deliverable-card">
+        <span class="deliverable-icon">💬</span>
+        <h3>Trust-Building Language</h3>
+        <p>Language that builds trust from the very first hello.</p>
+      </div>
+      <div class="deliverable-card">
+        <span class="deliverable-icon">🗂</span>
+        <h3>Disclosure Framework</h3>
+        <p>A framework for responding to disclosure without making it worse.</p>
+      </div>
+      <div class="deliverable-card">
+        <span class="deliverable-icon">📋</span>
+        <h3>Policy Audit Guide</h3>
+        <p>Tools to evaluate the policies on your own unit — and make the case for change.</p>
+      </div>
+      <div class="deliverable-card">
+        <span class="deliverable-icon">📥</span>
+        <h3>4 Clinical Reference Guides</h3>
+        <p>Downloadable cheat sheets you can keep at your desk or in your badge holder.</p>
+      </div>
+      <div class="deliverable-card">
+        <span class="deliverable-icon">🏅</span>
+        <h3>Module Badge + CHIP™ Credit</h3>
+        <p>Module completion badge and XP credit toward the full inclusiviQ CHIP™ certification.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CREDENTIAL CONTEXT -->
+<section class="credential">
+  <div class="container">
+    <div class="credential-inner">
+      <div>
+        <p class="section-eyebrow">The Credential Context</p>
+        <h2 class="section-title">This module is part of something bigger.</h2>
+        <p class="section-body">Clinical Intuition is Module 6 of 15 in the inclusiviQ™ CHIP Certification — a 15-module, 30-hour professional certification in inclusive healthcare practice.</p>
+        <p class="section-body" style="margin-top: 16px;">When you complete the full program, you earn the <strong>Certified Healthcare Inclusion Professional (CHIP™)</strong> designation — a recognized credential for LinkedIn, email signatures, and your professional portfolio.</p>
+        <p style="margin-top: 20px; font-size: 15px; color: var(--charcoal); font-weight: 500;">Your $67 today <span style="color: var(--coral);">applies toward the full certification</span> if you choose to continue.</p>
+        <a href="#" class="credential-link">Learn about the full CHIP™ certification →</a>
+      </div>
+      <div class="chip-badge">
+        <div class="badge-circle">
+          <span class="badge-text">CHIP™</span>
+        </div>
+        <h3>Certified Healthcare<br>Inclusion Professional</h3>
+        <p>The only credential that signals inclusive excellence from foundations to systems-level competency.</p>
+        <div class="chip-modules">15 Modules · 30 Hours · 1 Designation</div>
+        <div class="pricing-stack">
+          <div class="price-old">$1,800</div>
+          <div class="price-new">$997</div>
+          <div class="price-note">Full certification — currently available</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO IT'S FOR -->
+<section class="who">
+  <div class="container">
+    <div style="max-width: 600px;">
+      <p class="section-eyebrow">Who This Is For</p>
+      <h2 class="section-title">Built for clinicians who are ready to close the gap.</h2>
+    </div>
+    <div class="who-list" style="max-width: 680px; margin-top: 36px;">
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+        <p>You're a nurse, charge nurse, nurse educator, or allied health professional.</p>
+      </div>
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+        <p>You've felt unprepared in encounters with LGBTQ+ patients or colleagues.</p>
+      </div>
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+        <p>You've watched a patient disengage — and didn't know how to get them back.</p>
+      </div>
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+        <p>You're tired of compliance training that doesn't translate to the real world.</p>
+      </div>
+      <div class="who-item">
+        <div class="who-check"><svg viewBox="0 0 12 10"><polyline points="1,5 4,8 11,1"/></svg></div>
+        <p>You want to be the kind of clinician patients actually trust.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL ENROLL -->
+<section class="enroll-final" id="enroll">
+  <div class="container">
+    <p class="section-eyebrow" style="color: var(--teal);">Enroll Today</p>
+    <h2 class="section-title">$67. Immediate access. Real tools.</h2>
+    <p style="font-size: 17px; color: rgba(255,255,255,0.55); max-width: 480px; margin: 0 auto; line-height: 1.65;">No fluff. No box-checking. A 2-hour module with the clinical skills you actually need.</p>
+    <div class="price-hero">$67</div>
+    <p class="price-details">One-time payment · Lifetime access · 4 downloadable guides included</p>
+    <a href="#" class="btn-primary" onclick="openModal(); return false;" style="font-size: 17px; padding: 18px 44px; box-shadow: 0 6px 28px rgba(255,92,57,0.4);">
+      Enroll Now for $67 →
+    </a>
+    <div class="enroll-features">
+      <span class="enroll-feature">Immediate module access</span>
+      <span class="enroll-feature">4 clinical reference guides</span>
+      <span class="enroll-feature">Module badge + CHIP™ XP</span>
+      <span class="enroll-feature">Credit toward full certification</span>
+    </div>
+    <p class="guarantee-text">Part of the inclusiviQ™ CHIP Certification · A certification by Elation Physical Therapy</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>inclusiviQ™</strong> · A certification program by Elation Physical Therapy</p>
+  <p style="margin-top: 6px;">
+    <a href="#">Privacy Policy</a> &nbsp;·&nbsp;
+    <a href="#">Terms of Service</a> &nbsp;·&nbsp;
+    <a href="#">Contact</a>
+  </p>
+  <p style="margin-top: 10px; font-size: 11px;">© 2024 Elation Physical Therapy. All rights reserved. CHIP™ and inclusiviQ™ are trademarks of Elation Physical Therapy.</p>
+</footer>
+
+<!-- ENROLLMENT MODAL — 2-STEP -->
+<div class="modal-overlay" id="enrollModal" onclick="handleOverlayClick(event)">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="step-indicator">
+        <div class="step-dot active" id="dot1">1</div>
+        <div class="step-line"></div>
+        <div class="step-dot inactive" id="dot2">2</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <h2 id="modal-title">Secure Your Spot</h2>
+      <p id="modal-subtitle">Enter your email to get started</p>
+    </div>
+    <div class="modal-body">
+      <!-- STEP 1: EMAIL CAPTURE -->
+      <div class="email-step" id="emailStep">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="firstName" placeholder="Your first name" autocomplete="given-name">
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="emailInput" placeholder="you@hospital.com" autocomplete="email">
+        </div>
+        <button class="modal-submit" onclick="goToPayment()">Continue to Payment →</button>
+        <p class="modal-footer-note">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="5" width="12" height="8" rx="1.5"/><path d="M4 5V3.5a3 3 0 016 0V5"/></svg>
+          Your info is secure and never shared.
+        </p>
+      </div>
+
+      <!-- STEP 2: PAYMENT -->
+      <div class="payment-step" id="paymentStep">
+        <div class="test-mode-banner">
+          🧪 <strong>Test Mode Active</strong> — Use card 4242 4242 4242 4242 / any future date / any CVC
+        </div>
+        <div class="order-summary">
+          <div>
+            <div class="item-name">Clinical Intuition</div>
+            <div class="item-sub">inclusiviQ™ Module 6 · CHIP™ Credit Included</div>
+          </div>
+          <div class="item-price">$67</div>
+        </div>
+        <div class="form-group">
+          <label>Name on Card</label>
+          <input type="text" id="cardName" placeholder="Full name" autocomplete="cc-name">
+        </div>
+        <div class="form-group">
+          <label>Card Number</label>
+          <div class="stripe-card-element" id="cardElement">
+            <span class="stripe-placeholder">•••• •••• •••• •••• &nbsp;&nbsp; MM/YY &nbsp;&nbsp; CVC</span>
+          </div>
+          <p style="font-size: 11px; color: var(--mid-gray); margin-top: 5px;">
+            Powered by Stripe — Replace #cardElement with Stripe.js mount in production
+          </p>
+        </div>
+        <button class="modal-submit" id="payBtn" onclick="submitPayment()">
+          Complete Enrollment — $67
+        </button>
+        <p class="modal-footer-note">
+          <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="5" width="12" height="8" rx="1.5"/><path d="M4 5V3.5a3 3 0 016 0V5"/></svg>
+          256-bit SSL encryption · Powered by Stripe
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ─── MODAL LOGIC ───
+  function openModal() {
+    document.getElementById('enrollModal').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal() {
+    document.getElementById('enrollModal').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function handleOverlayClick(e) {
+    if (e.target === document.getElementById('enrollModal')) closeModal();
+  }
+
+  function goToPayment() {
+    const email = document.getElementById('emailInput').value.trim();
+    const name = document.getElementById('firstName').value.trim();
+    if (!email || !email.includes('@')) {
+      document.getElementById('emailInput').style.borderColor = 'var(--red)';
+      document.getElementById('emailInput').focus();
+      return;
+    }
+    if (!name) {
+      document.getElementById('firstName').style.borderColor = 'var(--red)';
+      document.getElementById('firstName').focus();
+      return;
+    }
+
+    // Save email for automation (in production, POST to your webhook/CRM here)
+    console.log('Email captured:', email, name);
+    // e.g. fetch('/api/capture-lead', { method: 'POST', body: JSON.stringify({ email, name }) });
+
+    // Advance to step 2
+    document.getElementById('emailStep').classList.add('hidden');
+    document.getElementById('paymentStep').classList.add('active');
+    document.getElementById('modal-title').textContent = 'Complete Your Enrollment';
+    document.getElementById('modal-subtitle').textContent = 'Secure payment via Stripe';
+    document.getElementById('dot1').classList.remove('active');
+    document.getElementById('dot1').classList.add('inactive');
+    document.getElementById('dot2').classList.remove('inactive');
+    document.getElementById('dot2').classList.add('active');
+
+    // ── STRIPE INTEGRATION POINT ──
+    // In production, replace the placeholder card element above with:
+    //
+    // const stripe = Stripe('pk_test_YOUR_PUBLISHABLE_KEY_HERE');
+    // const elements = stripe.elements();
+    // const cardElement = elements.create('card', {
+    //   style: { base: { fontFamily: 'DM Sans, sans-serif', fontSize: '15px' } }
+    // });
+    // cardElement.mount('#cardElement');
+    // window._stripeCard = cardElement;
+    // window._stripe = stripe;
+  }
+
+  function submitPayment() {
+    const btn = document.getElementById('payBtn');
+    btn.textContent = 'Processing…';
+    btn.disabled = true;
+
+    // ── STRIPE PAYMENT INTENT POINT ──
+    // In production:
+    //
+    // window._stripe.createPaymentMethod({ type: 'card', card: window._stripeCard })
+    //   .then(({ paymentMethod, error }) => {
+    //     if (error) { btn.textContent = 'Complete Enrollment — $67'; btn.disabled = false; return; }
+    //     return fetch('/api/create-payment-intent', {
+    //       method: 'POST',
+    //       headers: { 'Content-Type': 'application/json' },
+    //       body: JSON.stringify({ paymentMethodId: paymentMethod.id, email: capturedEmail })
+    //     });
+    //   })
+    //   .then(res => res.json())
+    //   .then(data => {
+    //     if (data.success) window.location.href = '/thank-you.html';
+    //   });
+
+    // Simulate for now — redirect to thank you page
+    setTimeout(() => {
+      window.location.href = 'thankyou.html';
+    }, 1800);
+  }
+
+  // Keyboard close
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeModal();
+  });
+</script>
+</body>
+</html>
